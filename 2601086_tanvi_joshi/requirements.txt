@@ -1,0 +1,10 @@
+﻿fastapi
+uvicorn
+mysql-connector-python
+pypdf
+python-multipart
+google-genai
+email-validator
+python-dotenv
+pytest
+httpx
