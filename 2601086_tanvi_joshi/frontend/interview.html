@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VIVA - Voice interview</title>
+    <link rel="stylesheet" href="interview.css">
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <span class="logo-box">〰</span>
+            <span class="logo-name">VIVA</span>
+        </div>
+
+        <p class="sidebar-label">STUDENT WORKSPACE</p>
+        <div class="nav-item">
+            <img src="images/resume file.png" alt="Resume Icon" class="nav-icon">
+            <span>Resume scanner</span>
+        </div>
+        <div class="nav-item active">
+            <img src="images/resume microphone.jpg" alt="Voice Icon" class="nav-icon">
+            <span>Voice interview</span>
+        </div>
+        <div class="nav-item">
+            <img src="images/resume check.png" alt="Evaluation Icon" class="nav-icon">
+            <span>AI evaluation</span>
+        </div>
+        <div class="nav-item">
+            <img src="images/resume graph.jpg" alt="Dashboard Icon" class="nav-icon">
+            <span>Dashboard</span>
+        </div>
+    </div>
+
+    <!-- RIGHT MAIN CONTENT -->
+    <div class="main-content">
+        <!-- Top Header -->
+        <div class="top-header">
+            <span>Workspace / <strong>Voice interview</strong></span>
+            <span class="module-badge">MODULE 03 / 05</span>
+        </div>
+
+        <div class="page-body">
+            <h1>Voice interview</h1>
+            <p class="subtitle">Answer 10 questions aloud within the 15-minute time limit. VIVA asks follow-ups based on your answers.</p>
+
+            <!-- DIFFICULTY & VOICE MODE BAR -->
+            <div class="control-bar">
+                <div class="diff-group">
+                    <span class="diff-label">Difficulty</span>
+                    <button type="button" class="diff-btn" id="btnEasy" onclick="setDifficulty('Easy')">Easy</button>
+                    <button type="button" class="diff-btn active" id="btnModerate" onclick="setDifficulty('Moderate')">Moderate</button>
+                    <button type="button" class="diff-btn" id="btnHard" onclick="setDifficulty('Hard')">Hard</button>
+                </div>
+                <div class="voice-only-note">
+                    <img src="images/resume microphone.jpg" alt="Mic" class="inline-icon">
+                    <span>Voice only · No camera</span>
+                </div>
+            </div>
