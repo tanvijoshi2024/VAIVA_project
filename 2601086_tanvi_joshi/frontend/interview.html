@@ -58,3 +58,249 @@
                     <span>Voice only · No camera</span>
                 </div>
             </div>
+
+              <!-- TWO-COLUMN INTERVIEW GRID -->
+            <div class="interview-grid">
+
+                <!-- LEFT DARK NAVY QUESTION CARD -->
+                <div class="dark-card">
+                    <div class="card-pills">
+                        <span class="pill-dark" id="qCounterPill">QUESTION 1 OF 10</span>
+                        <span class="pill-dark">Dynamic follow-up</span>
+                        <span class="pill-dark" id="sessionTimerPill">15:00 LEFT</span>
+                    </div>
+
+                    <!-- 10-step progress bar -->
+                    <div class="progress-bars" id="progressBars">
+                        <div class="seg active"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
+                        <div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
+                    </div>
+
+                    <p class="viva-asks">VIVA ASKS</p>
+                    <h2 class="question-text" id="questionDisplay">Loading your first resume-based question...</h2>
+
+                    <button type="button" class="replay-btn" onclick="speakQuestion()">
+                        <img src="images/speaker.png" alt="Speaker" class="speaker-icon">
+                        <span>Replay question</span>
+                    </button>
+
+                    <!-- Waveform & Recording Timer Box -->
+                    <div class="wave-panel">
+                        <div class="wave-bars">
+                            <span></span><span></span><span></span><span></span><span></span>
+                            <span></span><span></span><span></span><span></span><span></span>
+                        </div>
+                        <p class="rec-status">
+                            <span class="red-dot" id="recDot"></span>
+                            <span id="recTimerText">Recording · 00:00</span>
+                        </p>
+                    </div>
+
+                    <!-- Bottom Action Buttons -->
+                    <div class="dark-actions">
+                        <button type="button" class="finish-btn" id="finishBtn" onclick="submitAnswer()">&#x2610; Finish answer</button>
+                        <button type="button" class="pause-btn" id="micToggleBtn" onclick="toggleMicrophone()">⏸ Pause recording</button>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE STACKED CARDS -->
+                <div class="right-stack">
+                    <!-- Card 1: Live Transcript -->
+                    <div class="white-card">
+                        <div class="card-top-row">
+                            <h3>Live transcript</h3>
+                            <span class="listening-badge" id="listenBadge">Listening</span>
+                        </div>
+                        <textarea id="transcriptBox" class="transcript-input" placeholder="Start speaking into your microphone... your words will appear here (or type if needed)."></textarea>
+                    </div>
+
+                    <!-- Card 2: Why this follow-up? -->
+                    <div class="white-card">
+                        <h3>Why this follow-up?</h3>
+                        <p class="followup-desc" id="followupReason">
+                            VIVA generated this question directly from the projects, skills, and education scanned in your resume.
+                        </p>
+                        <p class="topic-link" id="topicLabel">Current topic: Resume profile</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: VOICE + TIMER + FASTAPI CONNECTION -->
+    <script>
+        const BACKEND_URL = "http://127.0.0.1:8000";
+
+        let interviewId = parseInt(localStorage.getItem("interview_id") || 1);
+        let qNum = parseInt(localStorage.getItem("current_q_num") || 1);
+        let qText = localStorage.getItem("current_q_text") || "Introduce yourself and tell me about your main project from your resume.";
+
+        let recognition = null;
+        let isRecording = false;
+        let answerSeconds = 0;
+        let sessionSeconds = 900; // 15 minutes = 900 seconds
+
+        document.getElementById("questionDisplay").innerText = qText;
+        updateProgressUI();
+
+        function setDifficulty(level) {
+            document.getElementById("btnEasy").classList.remove("active");
+            document.getElementById("btnModerate").classList.remove("active");
+            document.getElementById("btnHard").classList.remove("active");
+            document.getElementById("btn" + level).classList.add("active");
+        }
+
+        function updateProgressUI() {
+            document.getElementById("qCounterPill").innerText = `QUESTION ${qNum} OF 10`;
+            const segments = document.querySelectorAll("#progressBars .seg");
+            segments.forEach((seg, index) => {
+                if (index < qNum) {
+                    seg.classList.add("active");
+                } else {
+                    seg.classList.remove("active");
+                }
+            });
+        }
+
+        let timerLoop = setInterval(() => {
+            if (sessionSeconds > 0) {
+                sessionSeconds--;
+                let m = Math.floor(sessionSeconds / 60);
+                let s = sessionSeconds % 60;
+                document.getElementById("sessionTimerPill").innerText = `${m}:${s < 10 ? '0' : ''}${s} LEFT`;
+            } else {
+                clearInterval(timerLoop); // Stops the popup from repeating!
+                stopMic();
+                alert("15-minute time limit reached! Taking you to your AI evaluation.");
+                window.location.href = "evaluation.html";
+            }
+
+            if (isRecording) {
+                answerSeconds++;
+                let am = Math.floor(answerSeconds / 60);
+                let as = answerSeconds % 60;
+                document.getElementById("recTimerText").innerText =
+                    `Recording · ${am < 10 ? '0' : ''}${am}:${as < 10 ? '0' : ''}${as}`;
+            }
+        }, 1000);
+
+        function speakQuestion() {
+            window.speechSynthesis.cancel();
+            const speech = new SpeechSynthesisUtterance(qText);
+            speech.onend = () => {
+                if (!isRecording) startMic();
+            };
+            window.speechSynthesis.speak(speech);
+        }
+
+        function setupMic() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                document.getElementById("listenBadge").innerText = "Type mode";
+                return;
+            }
+            recognition = new SpeechRecognition();
+            recognition.lang = "en-US";
+            recognition.continuous = true;
+            recognition.interimResults = false;
+
+            recognition.onresult = (event) => {
+                for (let i = event.resultIndex; i < event.results.length; i++) {
+                    if (event.results[i].isFinal) {
+                        document.getElementById("transcriptBox").value += event.results[i][0].transcript + " ";
+                    }
+                }
+            };
+
+            recognition.onend = () => {
+                if (isRecording) recognition.start();
+            };
+        }
+
+        function startMic() {
+            if (!recognition) setupMic();
+            if (recognition && !isRecording) {
+                isRecording = true;
+                recognition.start();
+                document.getElementById("listenBadge").innerText = "Listening";
+                document.getElementById("micToggleBtn").innerText = "⏸ Pause recording";
+            }
+        }
+
+        function stopMic() {
+            isRecording = false;
+            if (recognition) recognition.stop();
+            document.getElementById("listenBadge").innerText = "Paused";
+            document.getElementById("micToggleBtn").innerText = "▶ Resume recording";
+        }
+
+        function toggleMicrophone() {
+            if (isRecording) {
+                stopMic();
+            } else {
+                startMic();
+            }
+        }
+
+        async function submitAnswer() {
+            stopMic();
+            const answerText = document.getElementById("transcriptBox").value.trim();
+
+            if (!answerText) {
+                alert("Please speak or type an answer before clicking Finish answer!");
+                return;
+            }
+
+            const btn = document.getElementById("finishBtn");
+            btn.innerText = "Evaluating...";
+            btn.disabled = true;
+
+            const response = await fetch(BACKEND_URL + "/submit-answer", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    interview_id: interviewId,
+                    question_number: qNum,
+                    question_text: qText,
+                    student_answer: answerText
+                })
+            });
+
+            const data = await response.json();
+            btn.innerText = "⏹ Finish answer";
+            btn.disabled = false;
+
+            if (!response.ok) {
+                alert("Error submitting answer: " + JSON.stringify(data));
+                return;
+            }
+
+            if (data.status === "completed") {
+                clearInterval(timerLoop);
+                window.location.href = "evaluation.html";
+            } else {
+                qNum = data.next_question_number;
+                qText = data.next_question_text;
+                answerSeconds = 0;
+
+                document.getElementById("questionDisplay").innerText = qText;
+                document.getElementById("transcriptBox").value = "";
+                document.getElementById("recTimerText").innerText = "Recording · 00:00";
+                document.getElementById("followupReason").innerText =
+                    "VIVA adapted this question based on your resume and your previous answer.";
+                document.getElementById("topicLabel").innerText = `Previous topic: Question ${qNum - 1}`;
+
+                updateProgressUI();
+                speakQuestion();
+            }
+        }
+
+        window.onload = () => {
+            setupMic();
+            speakQuestion();
+        };
+    </script>
+
+</body>
+</html>
