@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VIVA - Create Account & Log In</title>
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <!-- LEFT DARK NAVY SIDE -->
+    <div class="left-box">
+        <div>
+            <div class="logo-row">
+                <span class="logo-icon">〰</span>
+                <span class="logo-text">VIVA</span>
+            </div>
+            <p class="small-tagline">VOICE INTERACTIVE VIRTUAL INTERVIEW ASSISTANT</p>
+        </div>
+
+        <div>
+            <span class="badge">VOICE-FIRST INTERVIEW PRACTICE</span>
+            <h2 class="big-heading">Find your interview voice.</h2>
+            <p class="description">
+                Practice aloud with questions based on your resume. Get AI-generated feedback after each interview.
+            </p>
+        </div>
+
+        <!-- GENERATED IMAGE CARD -->
+        <div class="wave-box">
+            <img src="images/login.jpg" alt="Voice Waveform" class="wave-img">
+            <p class="wave-text">VOICE ONLY / NO CAMERA REQUIRED</p>
+        </div>
+    </div>
+
+    <!-- RIGHT WHITE FORM SIDE -->
+    <div class="right-box">
+        <div class="form-container">
+            <p class="purple-label">VIVA WORKSPACE</p>
+            <h1 id="pageTitle">Create your account</h1>
+            <p class="sub-text" id="pageSub">Choose an account role to get started.</p>
+
+            <!-- Switch between Create Account and Log In -->
+            <div class="tab-bar">
+                <button type="button" class="tab active" id="btnRegisterTab" onclick="showRegister()">Create account</button>
+                <button type="button" class="tab" id="btnLoginTab" onclick="showLogin()">Log in</button>
+            </div>
+
+            <!-- FORM 1: CREATE ACCOUNT -->
+            <div id="registerSection">
+                <label>Account role</label>
+                <div class="role-row">
+                    <button type="button" class="role-btn selected" id="studentBtn" onclick="pickRole('student')">Student</button>
+                    <button type="button" class="role-btn" id="adminBtn" onclick="pickRole('admin')">Admin</button>
+                </div>
+
+                <label>Full name</label>
+                <input type="text" id="regName" placeholder="e.g. Aditi Shah">
+
+                <label>Email</label>
+                <input type="email" id="regEmail" placeholder="you@example.com">
+
+                <label>Password</label>
+                <input type="password" id="regPassword" placeholder="At least 8 characters">
+
+                <button type="button" class="main-btn" onclick="registerUser()">→ Create account</button>
+                <p class="switch-note">Already have an account? <span onclick="showLogin()">Log in</span></p>
+            </div>
+
+            <!-- FORM 2: LOG IN -->
+            <div id="loginSection" style="display: none;">
+                <label>Email</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com">
+
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter your password">
+
+                <button type="button" class="main-btn" onclick="loginUser()">→ Log in</button>
+                <p class="switch-note">Don't have an account? <span onclick="showRegister()">Create account</span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: CONNECTS THIS PAGE TO FASTAPI BACKEND -->
+    <script>
+        const BACKEND_URL = "http://127.0.0.1:8000";
+        let chosenRole = "student";
+
+        function pickRole(role) {
+            chosenRole = role;
+            document.getElementById("studentBtn").classList.remove("selected");
+            document.getElementById("adminBtn").classList.remove("selected");
+
+            if (role === "student") {
+                document.getElementById("studentBtn").classList.add("selected");
+            } else {
+                document.getElementById("adminBtn").classList.add("selected");
+            }
+        }
