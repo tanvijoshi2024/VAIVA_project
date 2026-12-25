@@ -108,3 +108,111 @@ body {
     padding: 0 24px;
 }
 
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.logout-btn {
+    background-color: #ffffff;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background-color: #fef2f2;
+}
+
+/* STATS & TABLES */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px 24px;
+}
+
+.table-card {
+    margin-bottom: 20px;
+}
+
+.stat-title {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 8px;
+}
+
+.stat-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #5b46e8;
+}
+
+.card h3 {
+    font-size: 16px;
+    margin-bottom: 14px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th {
+    text-align: left;
+    padding: 10px 12px;
+    background-color: #f9fafb;
+    color: #6b7280;
+    font-size: 12px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #f3f4f6;
+}
+
+.role-pill {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.role-pill.admin {
+    background-color: #ede9fe;
+    color: #5b46e8;
+}
+
+.role-pill.student {
+    background-color: #d1fae5;
+    color: #065f46;
+}
+
+.score-cell {
+    color: #5b46e8;
+    font-weight: bold;
+}
