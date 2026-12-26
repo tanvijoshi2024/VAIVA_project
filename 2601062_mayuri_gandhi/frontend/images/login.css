@@ -1,0 +1,220 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    height: 100vh;
+}
+
+/* LEFT SIDE (DARK NAVY) */
+.left-box {
+    width: 45%;
+    background-color: #17133b;
+    color: white;
+    padding: 45px 50px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    background-color: #6c5ce7;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 18px;
+}
+
+.logo-text {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.small-tagline {
+    font-size: 11px;
+    color: #a29bfe;
+    margin-top: 6px;
+}
+
+.badge {
+    background-color: #252054;
+    color: #a29bfe;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.big-heading {
+    font-size: 40px;
+    margin: 16px 0;
+    line-height: 1.2;
+}
+
+.description {
+    color: #cbd5e1;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+/* GENERATED IMAGE CARD AT BOTTOM LEFT */
+.wave-box {
+    background-color: #201b4d;
+    border: 1px solid #352e75;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+}
+
+.wave-img {
+    width: 100%;
+    max-height: 150px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.wave-text {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: #a29bfe;
+}
+
+/* RIGHT SIDE (WHITE FORM) */
+.right-box {
+    width: 55%;
+    background-color: #ffffff;
+    padding: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.form-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.purple-label {
+    color: #5b46e8;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+h1 {
+    font-size: 30px;
+    color: #111827;
+    margin-bottom: 6px;
+}
+
+.sub-text {
+    color: #6b7280;
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+/* Top Tabs */
+.tab-bar {
+    display: flex;
+    background-color: #f3f4f6;
+    padding: 4px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.tab {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    border-radius: 6px;
+    font-weight: bold;
+    color: #6b7280;
+    cursor: pointer;
+}
+
+.tab.active {
+    background-color: white;
+    color: #5b46e8;
+}
+
+/* Labels & Inputs */
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    color: #374151;
+    margin-bottom: 6px;
+}
+
+.role-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.role-btn {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    background-color: white;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.role-btn.selected {
+    background-color: #ede9fe;
+    border-color: #5b46e8;
+    color: #5b46e8;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+/* Purple Submit Button */
+.main-btn {
+    width: 100%;
+    padding: 14px;
+    background-color: #5b46e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 5px;
+}
+
+.main-btn:hover {
+    background-color: #4834d4;
+}
+
+.switch-note {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.switch-note span {
+    color: #5b46e8;
+    font-weight: bold;
+    cursor: pointer;
+}
