@@ -96,3 +96,72 @@
                 document.getElementById("adminBtn").classList.add("selected");
             }
         }
+
+        function showRegister() {
+            document.getElementById("registerSection").style.display = "block";
+            document.getElementById("loginSection").style.display = "none";
+            document.getElementById("btnRegisterTab").classList.add("active");
+            document.getElementById("btnLoginTab").classList.remove("active");
+            document.getElementById("pageTitle").innerText = "Create your account";
+            document.getElementById("pageSub").innerText = "Choose an account role to get started.";
+        }
+
+        function showLogin() {
+            document.getElementById("registerSection").style.display = "none";
+            document.getElementById("loginSection").style.display = "block";
+            document.getElementById("btnLoginTab").classList.add("active");
+            document.getElementById("btnRegisterTab").classList.remove("active");
+            document.getElementById("pageTitle").innerText = "Welcome back";
+            document.getElementById("pageSub").innerText = "Log in to continue your interview practice.";
+        }
+
+        async function registerUser() {
+            const response = await fetch(BACKEND_URL + "/register", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    full_name: document.getElementById("regName").value,
+                    email: document.getElementById("regEmail").value,
+                    password: document.getElementById("regPassword").value,
+                    role: chosenRole
+                })
+            });
+
+            const result = await response.json();
+            if (response.ok) {
+                alert("Account created! Now please log in.");
+                showLogin();
+            } else {
+                alert("Error: " + JSON.stringify(result));
+            }
+        }
+
+        async function loginUser() {
+            const response = await fetch(BACKEND_URL + "/login", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    email: document.getElementById("loginEmail").value,
+                    password: document.getElementById("loginPassword").value
+                })
+            });
+
+            const result = await response.json();
+            if (response.ok) {
+                localStorage.setItem("user_id", result.user_id);
+                localStorage.setItem("full_name", result.full_name);
+                localStorage.setItem("role", result.role);
+
+                if (result.role === "admin") {
+                    window.location.href = "admin.html";
+                } else {
+                    window.location.href = "resume.html";
+                }
+            } else {
+                alert(result.detail || "Wrong email or password");
+            }
+        }
+    </script>
+
+</body>
+</html>
