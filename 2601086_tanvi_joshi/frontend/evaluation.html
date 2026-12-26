@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VIVA - AI evaluation</title>
+    <link rel="stylesheet" href="evaluation.css">
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <span class="logo-box">〰</span>
+            <span class="logo-name">VIVA</span>
+        </div>
+
+        <p class="sidebar-label">STUDENT WORKSPACE</p>
+        <div class="nav-item">
+            <img src="images/resume file.png" alt="Resume Icon" class="nav-icon">
+            <span>Resume scanner</span>
+        </div>
+        <div class="nav-item">
+            <img src="images/resume microphone.jpg" alt="Voice Icon" class="nav-icon">
+            <span>Voice interview</span>
+        </div>
+        <div class="nav-item active">
+            <img src="images/resume check.png" alt="Evaluation Icon" class="nav-icon">
+            <span>AI evaluation</span>
+        </div>
+        <div class="nav-item">
+            <img src="images/resume graph.jpg" alt="Dashboard Icon" class="nav-icon">
+            <span>Dashboard</span>
+        </div>
+    </div>
+
+    <!-- MAIN RIGHT CONTENT -->
+    <div class="main-content">
+        <!-- Top Header -->
+        <div class="top-header">
+            <span>Workspace / <strong>AI evaluation</strong></span>
+            <span class="module-badge">MODULE 04 / 05</span>
+        </div>
+
+        <div class="page-body">
+            <!-- Title + VOICE MODE badge -->
+            <div class="title-row">
+                <div>
+                    <h1>AI evaluation</h1>
+                    <p class="subtitle">VIVA scores your answers across six criteria. See your marks, transcript, and AI-generated feedback.</p>
+                </div>
+                <span class="voice-mode-badge">VOICE MODE</span>
+            </div>
+
+            <!-- TOP SCORE SUMMARY CARD -->
+            <div class="score-banner">
+                <div class="score-left">
+                    <div class="check-circle">✓</div>
+                    <div>
+                        <div class="big-score"><span id="overallScore">78</span> / 100</div>
+                        <p class="score-sub" id="scoreSubText">Overall AI score · Moderate</p>
+                    </div>
+                </div>
+                <span class="green-pill" id="reviewedCountPill">10 questions reviewed</span>
+            </div>
+             <!-- TWO-COLUMN EVALUATION GRID -->
+            <div class="eval-grid">
+
+                <!-- LEFT CARD: 6-CRITERIA SCORING BREAKDOWN -->
+                <div class="card">
+                    <h3>Scoring breakdown</h3>
+                    <p class="card-sub">Six AI-scored criteria · 100 marks total</p>
+
+                    <div class="metric-row">
+                        <div class="metric-label"><span>Correctness</span><strong id="txtCorrect">16 / 20</strong></div>
+                        <div class="bar-bg"><div class="bar-fill" id="barCorrect" style="width: 80%;"></div></div>
+                    </div>
+
+                    <div class="metric-row">
+                        <div class="metric-label"><span>Technical Knowledge</span><strong id="txtTech">17 / 20</strong></div>
+                        <div class="bar-bg"><div class="bar-fill" id="barTech" style="width: 85%;"></div></div>
+                    </div>
+
+                    <div class="metric-row">
+                        <div class="metric-label"><span>Communication</span><strong id="txtComm">12 / 15</strong></div>
+                        <div class="bar-bg"><div class="bar-fill" id="barComm" style="width: 80%;"></div></div>
+                    </div>
+
+                    <div class="metric-row">
+                        <div class="metric-label"><span>Grammar &amp; Pronunciation</span><strong id="txtGram">10 / 15</strong></div>
+                        <div class="bar-bg"><div class="bar-fill" id="barGram" style="width: 67%;"></div></div>
+                    </div>
+
+                    <div class="metric-row">
+                        <div class="metric-label"><span>Clarity</span><strong id="txtClar">12 / 15</strong></div>
+                        <div class="bar-bg"><div class="bar-fill" id="barClar" style="width: 80%;"></div></div>
+                    </div>
+
+                    <div class="metric-row no-margin">
+                        <div class="metric-label"><span>Response Time</span><strong id="txtTime">11 / 15</strong></div>
+                        <div class="bar-bg"><div class="bar-fill" id="barTime" style="width: 73%;"></div></div>
+                    </div>
+                </div>
