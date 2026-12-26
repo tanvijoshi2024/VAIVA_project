@@ -164,7 +164,7 @@ async def upload_resume(student_id: int = Form(...), file: UploadFile = File(...
     }
 
 # ==========================================
-# MODULE 3: START INTERVIEW (QUESTION 1 FROM RESUME)
+# MODULE 3: START INTERVIEW & SET DIFFICULTY
 # ==========================================
 @app.post("/start-interview")
 def start_interview(data: StartInput):
@@ -195,6 +195,16 @@ def start_interview(data: StartInput):
         "question_number": 1,
         "question_text": ai_reply.text.strip()
     }
+
+@app.post("/set-difficulty")
+def set_difficulty(interview_id: int, difficulty_level: str):
+    db = connect_db()
+    pen = db.cursor()
+    pen.execute("UPDATE interviews SET difficulty_level=%s WHERE interview_id=%s", (difficulty_level, interview_id))
+    db.commit()
+    pen.close()
+    db.close()
+    return {"message": f"Difficulty updated to {difficulty_level}"}
 
 # ==========================================
 # MODULE 3 & 4: CHECK ANSWER + NEXT RESUME QUESTION
