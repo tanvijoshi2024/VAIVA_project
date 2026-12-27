@@ -1,0 +1,94 @@
+me.html
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VIVA - Resume scanner</title>
+    <link rel="stylesheet" href="resume.css">
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <span class="logo-box">〰</span>
+            <span class="logo-name">VIVA</span>
+        </div>
+
+        <p class="sidebar-label">STUDENT WORKSPACE</p>
+        <div class="nav-item active">
+            <img src="images/resume file.png" alt="Resume Icon" class="nav-icon">
+            <span>Resume scanner</span>
+        </div>
+        <div class="nav-item">
+            <img src="images/resume microphone.jpg" alt="Voice Icon" class="nav-icon">
+            <span>Voice interview</span>
+        </div>
+        <div class="nav-item">
+            <img src="images/resume check.png" alt="Evaluation Icon" class="nav-icon">
+            <span>AI evaluation</span>
+        </div>
+        <div class="nav-item">
+            <img src="images/resume graph.jpg" alt="Dashboard Icon" class="nav-icon">
+            <span>Dashboard</span>
+        </div>
+    </div>
+
+    <!-- RIGHT MAIN AREA -->
+    <div class="main-content">
+        <!-- Top Breadcrumb Bar -->
+        <div class="top-header">
+            <span>Workspace / <strong>Resume scanner</strong></span>
+            <span class="module-badge">MODULE 02 / 05</span>
+        </div>
+
+        <div class="page-body">
+            <h1>Resume scanner</h1>
+            <p class="subtitle">Upload a PDF resume. VIVA uses your profile to tailor interview questions.</p>
+
+            <!-- CARD 1: UPLOAD PDF BOX -->
+            <div class="card">
+                <div class="upload-top">
+                    <div class="file-left">
+                        <img src="images/resume.jpg" alt="Resume Icon" class="doc-img">
+                        <div>
+                            <h3 id="fileName">No PDF uploaded yet</h3>
+                            <p id="fileDetails">PDF only · Ready to scan</p>
+                        </div>
+                    </div>
+                    <span class="green-badge" id="scanBadge" style="display: none;">Scan complete</span>
+                </div>
+
+                <!-- Hidden file picker triggered by the button -->
+                <input type="file" id="resumeInput" accept=".pdf" style="display: none;" onchange="uploadResume()">
+
+                <div class="upload-bottom">
+                    <button type="button" class="replace-btn" onclick="document.getElementById('resumeInput').click()">
+                        &#8679; Add PDF
+                    </button>
+                    <span class="small-hint" id="statusText">PDF only · Upload a new file to rescan.</span>
+                </div>
+            </div>
+
+            <!-- CARD 2: EXTRACTED PROFILE TABLE -->
+            <div class="card">
+                <h3>Extracted profile</h3>
+                <p class="card-sub">Check the profile details VIVA will use in your interview.</p>
+
+                <div class="profile-row">
+                    <span class="row-label">Education</span>
+                    <span class="row-value" id="valEducation">Upload your PDF above to load education</span>
+                </div>
+                <div class="profile-row">
+                    <span class="row-label">Skills</span>
+                    <span class="row-value" id="valSkills">Upload your PDF above to load skills</span>
+                </div>
+                <div class="profile-row">
+                    <span class="row-label">Projects</span>
+                    <span class="row-value" id="valProjects">Upload your PDF above to load projects</span>
+                </div>
+                <div class="profile-row">
+                    <span class="row-label">Certifications</span>
+                    <span class="row-value" id="valCerts">Upload your PDF above to load certifications</span>
+                </div>
