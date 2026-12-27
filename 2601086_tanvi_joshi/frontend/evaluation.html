@@ -100,3 +100,102 @@
                         <div class="bar-bg"><div class="bar-fill" id="barTime" style="width: 73%;"></div></div>
                     </div>
                 </div>
+            <!-- RIGHT COLUMN: SAVED TRANSCRIPT + AI FEEDBACK -->
+                <div class="right-stack">
+                    <!-- Card 1: Saved Transcript -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h3>Saved transcript</h3>
+                            <span class="q-pill" id="qPill">Q1 of 10</span>
+                        </div>
+                        <h4 class="q-title" id="savedQuestion">Loading question...</h4>
+                        <p class="transcript-quote" id="savedAnswer">"Loading your spoken answer transcript..."</p>
+
+                        <div class="transcript-footer">
+                            <span class="time-note" id="qScoreNote">Question score: -- / 10</span>
+                            <span class="next-q-link" onclick="nextQuestionPreview()">Next question &#8594;</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: AI-Generated Feedback -->
+                    <div class="card">
+                        <h3>AI-generated feedback</h3>
+                        <p class="feedback-text" id="aiFeedbackNote">
+                            Loading AI-generated feedback for this answer...
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- FOOTER BAR -->
+            <div class="footer-bar">
+                <span class="footer-pill">See all AI-generated feedback in your report</span>
+                <button type="button" class="report-btn" onclick="window.location.href='dashboard.html'">&#8594; View report</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: LOADS EVALUATION DATA FROM FASTAPI (/dashboard/{interview_id}) -->
+    <script>
+        const BACKEND_URL = "http://127.0.0.1:8000";
+        const interviewId = localStorage.getItem("interview_id") || 1;
+        let allQuestions = [];
+        let currentIndex = 0;
+
+        async function loadEvaluation() {
+            const response = await fetch(`${BACKEND_URL}/dashboard/${interviewId}`);
+            const data = await response.json();
+
+            if (!response.ok) {
+                console.log("Using sample preview until interview is completed.");
+                return;
+            }
+
+            // 1. Overall score & question count
+            document.getElementById("overallScore").innerText = data.overall_score;
+            allQuestions = data.question_wise_marks || [];
+            document.getElementById("reviewedCountPill").innerText = `${allQuestions.length} questions reviewed`;
+
+            // 2. 6-Criteria Rubric Breakdown & Progress Bars
+            const r = data.rubric_breakdown;
+            updateBar("Correct", r.correctness_score, 20);
+            updateBar("Tech", r.technical_score, 20);
+            updateBar("Comm", r.communication_score, 15);
+            updateBar("Gram", r.grammar_score, 15);
+            updateBar("Clar", r.clarity_score, 15);
+            updateBar("Time", r.response_time_score, 15);
+
+            // 3. Display first question's transcript & AI feedback
+            if (allQuestions.length > 0) {
+                showQuestionAt(0);
+            }
+        }
+
+        function updateBar(name, score, maxVal) {
+            document.getElementById("txt" + name).innerText = `${score} / ${maxVal}`;
+            const percent = Math.min(100, Math.round((score / maxVal) * 100));
+            document.getElementById("bar" + name).style.width = percent + "%";
+        }
+
+        function showQuestionAt(index) {
+            const item = allQuestions[index];
+            document.getElementById("qPill").innerText = `Q${item.question_number} of ${allQuestions.length}`;
+            document.getElementById("savedQuestion").innerText = item.question_text;
+            document.getElementById("savedAnswer").innerText = `"${item.student_answer}"`;
+            document.getElementById("qScoreNote").innerText = `Question score: ${item.question_score} / 10`;
+            document.getElementById("aiFeedbackNote").innerText = item.ai_note;
+        }
+
+        // Cycle through Q1 -> Q10 when clicking "Next question →"
+        function nextQuestionPreview() {
+            if (allQuestions.length === 0) return;
+            currentIndex = (currentIndex + 1) % allQuestions.length;
+            showQuestionAt(currentIndex);
+        }
+
+        window.onload = loadEvaluation;
+    </script>
+
+</body>
+</html>
