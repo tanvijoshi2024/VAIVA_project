@@ -1,5 +1,3 @@
-me.html
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -92,3 +90,96 @@ me.html
                     <span class="row-label">Certifications</span>
                     <span class="row-value" id="valCerts">Upload your PDF above to load certifications</span>
                 </div>
+                <div class="profile-row no-border">
+                    <span class="row-label">Experience</span>
+                    <span class="row-value" id="valExp">Upload your PDF above to load experience</span>
+                </div>
+            </div>
+
+            <!-- BOTTOM BAR -->
+            <div class="footer-bar">
+                <span class="saved-text">Your profile is saved for resume-based practice.</span>
+
+                <div class="right-actions">
+                    <button type="button" class="continue-btn" onclick="goToInterview()">&#x2192; Start interview</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: CONNECTS TO FASTAPI BACKEND -->
+    <script>
+        const BACKEND_URL = "http://127.0.0.1:8000";
+
+        // 1. Upload PDF to /upload-resume
+        async function uploadResume() {
+            const fileInput = document.getElementById("resumeInput");
+            const file = fileInput.files[0];
+            if (!file) return;
+
+            const sizeKB = Math.round(file.size / 1024);
+            document.getElementById("fileName").innerText = file.name;
+            document.getElementById("fileDetails").innerText = `PDF · ${sizeKB} KB · Scanning with AI...`;
+            document.getElementById("statusText").innerText = "Gemini AI is analyzing your resume...";
+
+            const formData = new FormData();
+            formData.append("student_id", localStorage.getItem("user_id") || 1);
+            formData.append("file", file);
+
+            const response = await fetch(BACKEND_URL + "/upload-resume", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                localStorage.setItem("resume_id", data.resume_id);
+                document.getElementById("fileDetails").innerText = `PDF · ${sizeKB} KB · Ready to use`;
+                document.getElementById("scanBadge").style.display = "inline-block";
+                document.getElementById("statusText").innerText = "PDF only · Upload a new file to rescan.";
+
+                // Fill all 5 table rows directly from the uploaded resume
+                document.getElementById("valEducation").innerText = data.profile.education;
+                document.getElementById("valSkills").innerText = data.profile.skills;
+                document.getElementById("valProjects").innerText = data.profile.projects;
+                document.getElementById("valCerts").innerText = data.profile.certifications;
+                document.getElementById("valExp").innerText = data.profile.experience;
+            } else {
+                alert("Error scanning PDF: " + JSON.stringify(data));
+            }
+        }
+
+        // 2. Start 10-question interview (/start-interview)
+        async function goToInterview() {
+            const resumeId = localStorage.getItem("resume_id");
+            if (!resumeId) {
+                alert("Please upload your PDF resume first!");
+                return;
+            }
+
+            const response = await fetch(BACKEND_URL + "/start-interview", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    student_id: parseInt(localStorage.getItem("user_id") || 1),
+                    resume_id: parseInt(resumeId),
+                    difficulty_level: "Moderate"
+                })
+            });
+
+            const data = await response.json();
+
+            if (response.ok) {
+                localStorage.setItem("interview_id", data.interview_id);
+                localStorage.setItem("current_q_num", data.question_number);
+                localStorage.setItem("current_q_text", data.question_text);
+                window.location.href = "interview.html";
+            } else {
+                alert("Could not start interview: " + JSON.stringify(data));
+            }
+        }
+    </script>
+
+</body>
+</html>
