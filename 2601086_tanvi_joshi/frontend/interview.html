@@ -15,19 +15,19 @@
         </div>
 
         <p class="sidebar-label">STUDENT WORKSPACE</p>
-        <div class="nav-item">
+        <div class="nav-item" onclick="window.location.href='resume.html'">
             <img src="images/resume file.png" alt="Resume Icon" class="nav-icon">
             <span>Resume scanner</span>
         </div>
-        <div class="nav-item active">
+        <div class="nav-item active" onclick="window.location.href='interview.html'">
             <img src="images/resume microphone.jpg" alt="Voice Icon" class="nav-icon">
             <span>Voice interview</span>
         </div>
-        <div class="nav-item">
+        <div class="nav-item" onclick="window.location.href='evaluation.html'">
             <img src="images/resume check.png" alt="Evaluation Icon" class="nav-icon">
             <span>AI evaluation</span>
         </div>
-        <div class="nav-item">
+        <div class="nav-item" onclick="window.location.href='dashboard.html'">
             <img src="images/resume graph.jpg" alt="Dashboard Icon" class="nav-icon">
             <span>Dashboard</span>
         </div>
@@ -43,15 +43,20 @@
 
         <div class="page-body">
             <h1>Voice interview</h1>
-            <p class="subtitle">Answer 10 questions aloud within the 15-minute time limit. VIVA asks follow-ups based on your answers.</p>
+            <p class="subtitle">Answer 10 questions aloud within your chosen time limit. VIVA asks follow-ups based on your answers.</p>
 
-            <!-- DIFFICULTY & VOICE MODE BAR -->
+            <!-- DIFFICULTY & DURATION BAR -->
             <div class="control-bar">
                 <div class="diff-group">
                     <span class="diff-label">Difficulty</span>
                     <button type="button" class="diff-btn" id="btnEasy" onclick="setDifficulty('Easy')">Easy</button>
                     <button type="button" class="diff-btn active" id="btnModerate" onclick="setDifficulty('Moderate')">Moderate</button>
                     <button type="button" class="diff-btn" id="btnHard" onclick="setDifficulty('Hard')">Hard</button>
+
+                    <span class="diff-label" style="margin-left: 16px;">Duration</span>
+                    <button type="button" class="diff-btn" id="dur5" onclick="setDuration(5)">5 min</button>
+                    <button type="button" class="diff-btn" id="dur10" onclick="setDuration(10)">10 min</button>
+                    <button type="button" class="diff-btn active" id="dur15" onclick="setDuration(15)">15 min</button>
                 </div>
                 <div class="voice-only-note">
                     <img src="images/resume microphone.jpg" alt="Mic" class="inline-icon">
@@ -96,10 +101,11 @@
                         </p>
                     </div>
 
-                    <!-- Bottom Action Buttons -->
+                    <!-- Bottom Action Buttons (Finish, Pause, Skip) -->
                     <div class="dark-actions">
                         <button type="button" class="finish-btn" id="finishBtn" onclick="submitAnswer()">&#x2610; Finish answer</button>
                         <button type="button" class="pause-btn" id="micToggleBtn" onclick="toggleMicrophone()">⏸ Pause recording</button>
+                        <button type="button" class="pause-btn" id="skipBtn" onclick="skipQuestion()">⏭ Skip question</button>
                     </div>
                 </div>
 
@@ -128,7 +134,7 @@
         </div>
     </div>
 
-    <!-- JAVASCRIPT: VOICE + TIMER + FASTAPI CONNECTION -->
+    <!-- JAVASCRIPT: VOICE + DURATION + SKIP + FASTAPI CONNECTION -->
     <script>
         const BACKEND_URL = "http://127.0.0.1:8000";
 
@@ -139,16 +145,31 @@
         let recognition = null;
         let isRecording = false;
         let answerSeconds = 0;
-        let sessionSeconds = 900; // 15 minutes = 900 seconds
+        let sessionSeconds = 900; // Default 15 minutes = 900 seconds
 
         document.getElementById("questionDisplay").innerText = qText;
         updateProgressUI();
 
-        function setDifficulty(level) {
+        async function setDifficulty(level) {
             document.getElementById("btnEasy").classList.remove("active");
             document.getElementById("btnModerate").classList.remove("active");
             document.getElementById("btnHard").classList.remove("active");
             document.getElementById("btn" + level).classList.add("active");
+
+            await fetch(`${BACKEND_URL}/set-difficulty?interview_id=${interviewId}&difficulty_level=${level}`, {
+                method: "POST"
+            });
+        }
+
+        // User chooses 5, 10, or 15 minutes
+        function setDuration(minutes) {
+            document.getElementById("dur5").classList.remove("active");
+            document.getElementById("dur10").classList.remove("active");
+            document.getElementById("dur15").classList.remove("active");
+            document.getElementById("dur" + minutes).classList.add("active");
+
+            sessionSeconds = minutes * 60;
+            document.getElementById("sessionTimerPill").innerText = `${minutes}:00 LEFT`;
         }
 
         function updateProgressUI() {
@@ -170,9 +191,9 @@
                 let s = sessionSeconds % 60;
                 document.getElementById("sessionTimerPill").innerText = `${m}:${s < 10 ? '0' : ''}${s} LEFT`;
             } else {
-                clearInterval(timerLoop); // Stops the popup from repeating!
+                clearInterval(timerLoop);
                 stopMic();
-                alert("15-minute time limit reached! Taking you to your AI evaluation.");
+                alert("Time limit reached! Taking you to your AI evaluation.");
                 window.location.href = "evaluation.html";
             }
 
@@ -241,6 +262,12 @@
             } else {
                 startMic();
             }
+        }
+
+        // Skip current question and move directly to the next one
+        function skipQuestion() {
+            document.getElementById("transcriptBox").value = "Question skipped by candidate.";
+            submitAnswer();
         }
 
         async function submitAnswer() {
