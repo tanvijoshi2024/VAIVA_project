@@ -119,3 +119,51 @@ h1 {
     margin-bottom: 24px;
 }
 
+/* WHITE CARDS */
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 20px;
+}
+
+.upload-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+}
+
+.file-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.doc-img {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.file-left h3 {
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.file-left p {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+.green-badge {
+    background-color: #d1fae5;
+    color: #065f46;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
