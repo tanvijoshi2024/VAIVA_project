@@ -1,0 +1,97 @@
+#Dashboard.html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VIVA - Dashboard and report</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <span class="logo-box">〰</span>
+            <span class="logo-name">VIVA</span>
+        </div>
+
+        <p class="sidebar-label">STUDENT WORKSPACE</p>
+        <div class="nav-item" onclick="window.location.href='resume.html'">
+            <img src="images/resume file.png" alt="Resume Icon" class="nav-icon">
+            <span>Resume scanner</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='interview.html'">
+            <img src="images/resume microphone.jpg" alt="Voice Icon" class="nav-icon">
+            <span>Voice interview</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='evaluation.html'">
+            <img src="images/resume check.png" alt="Evaluation Icon" class="nav-icon">
+            <span>AI evaluation</span>
+        </div>
+        <div class="nav-item active">
+            <img src="images/resume graph.jpg" alt="Dashboard Icon" class="nav-icon">
+            <span>Dashboard</span>
+        </div>
+    </div>
+
+    <!-- RIGHT MAIN AREA -->
+    <div class="main-content">
+        <!-- Top Header -->
+        <div class="top-header">
+            <span>Workspace / <strong>Dashboard and report</strong></span>
+            <span class="module-badge">MODULE 05 / 05</span>
+        </div>
+
+        <div class="page-body">
+            <!-- Page Title + Download PDF Button -->
+            <div class="title-row">
+                <div>
+                    <h1>Dashboard and report</h1>
+                    <p class="subtitle">Track AI scores, revisit past interviews, and download your report.</p>
+                </div>
+                <button type="button" class="pdf-btn" onclick="window.print()">↓ Download PDF</button>
+            </div>
+
+            <!-- ROW 1: THREE STAT CARDS -->
+            <div class="stats-grid">
+                <div class="card">
+                    <p class="stat-title">Latest AI score</p>
+                    <div class="stat-value"><span id="latestScore">78</span> / 100</div>
+                    <p class="stat-note positive" id="scoreDelta">Latest completed session</p>
+                </div>
+
+                <div class="card">
+                    <p class="stat-title">Practice sessions</p>
+                    <div class="stat-value" id="sessionCount">1</div>
+                    <p class="stat-note">All sessions completed</p>
+                </div>
+
+                <div class="card">
+                    <p class="stat-title">Best score</p>
+                    <div class="stat-value"><span id="bestScore">78</span> / 100</div>
+                    <p class="stat-note">Personal highest score</p>
+                </div>
+            </div>
+
+            <!-- ROW 2: SCORE PROGRESS + AI-GENERATED FEEDBACK -->
+            <div class="two-col-grid">
+                <!-- Left Card: Score Progress Chart -->
+                <div class="card">
+                    <h3>Score progress</h3>
+                    <p class="card-sub">Overall AI score out of 100 by interview date</p>
+
+                    <div class="chart-area" id="progressChart">
+                        <div class="bar-col">
+                            <span class="bar-num">62</span>
+                            <div class="chart-bar light" style="height: 62px;"></div>
+                            <span class="bar-date">Demo 1</span>
+                        </div>
+                        <div class="bar-col">
+                            <span class="bar-num">66</span>
+                            <div class="chart-bar light" style="height: 66px;"></div>
+                            <span class="bar-date">Demo 2</span>
+                        </div>
+                        <div class="bar-col">
+                            <span class="bar-num">70</span>
+                            <div class="chart-bar light" style="height: 70px;"></div>
+                            <span class="bar-date">Demo 3</span>
