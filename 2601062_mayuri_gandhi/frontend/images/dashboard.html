@@ -121,4 +121,132 @@
                 </div>
             </div>
 
+            <!-- ROW 3: INTERVIEW HISTORY + AI SCORING BREAKDOWN -->
+            <div class="two-col-grid">
+                <!-- Left Card: Interview History -->
+                <div class="card">
+                    <h3>Interview history</h3>
+                    <div class="list-box" id="historyList">
+                        <div class="list-row">
+                            <strong id="latestSessionLabel">Latest Session</strong>
+                            <span class="muted">Moderate</span>
+                            <span class="purple-score" id="historyLatestScore">78 / 100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Card: AI Scoring Breakdown -->
+                <div class="card">
+                    <div class="card-top">
+                        <h3>AI scoring breakdown</h3>
+                        <span class="muted" id="reportDate">Latest Report</span>
+                    </div>
+
+                    <div class="list-box">
+                        <div class="list-row">
+                            <span>Correctness</span>
+                            <span class="purple-score" id="rubricCorrect">16 / 20</span>
+                        </div>
+                        <div class="list-row">
+                            <span>Technical Knowledge</span>
+                            <span class="purple-score" id="rubricTech">17 / 20</span>
+                        </div>
+                        <div class="list-row">
+                            <span>Communication</span>
+                            <span class="purple-score" id="rubricComm">12 / 15</span>
+                        </div>
+                        <div class="list-row">
+                            <span>Grammar &amp; Pronunciation</span>
+                            <span class="purple-score" id="rubricGram">10 / 15</span>
+                        </div>
+                        <div class="list-row">
+                            <span>Clarity</span>
+                            <span class="purple-score" id="rubricClar">12 / 15</span>
+                        </div>
+                        <div class="list-row no-border">
+                            <span>Response Time</span>
+                            <span class="purple-score" id="rubricTime">11 / 15</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: LOADS REAL DATES & SCORES FROM FASTAPI (/dashboard/{interview_id}) -->
+    <script>
+        const BACKEND_URL = "http://127.0.0.1:8000";
+        const interviewId = localStorage.getItem("interview_id") || 1;
+
+        async function loadDashboard() {
+            const response = await fetch(`${BACKEND_URL}/dashboard/${interviewId}`);
+            const data = await response.json();
+
+            if (!response.ok) {
+                console.log("Showing sample dashboard layout until an interview is completed.");
+                return;
+            }
+
+            const score = data.overall_score;
+            const r = data.rubric_breakdown;
+
+            // 1. Update Latest AI score & Feedback
+            document.getElementById("latestScore").innerText = score;
+            document.getElementById("overallFeedback").innerText = `"${r.ai_feedback}"`;
+            document.getElementById("improvementArea").innerText = r.improvement_area;
+
+            // 2. Update 6-parameter AI scoring breakdown
+            document.getElementById("rubricCorrect").innerText = `${r.correctness_score} / 20`;
+            document.getElementById("rubricTech").innerText = `${r.technical_score} / 20`;
+            document.getElementById("rubricComm").innerText = `${r.communication_score} / 15`;
+            document.getElementById("rubricGram").innerText = `${r.grammar_score} / 15`;
+            document.getElementById("rubricClar").innerText = `${r.clarity_score} / 15`;
+            document.getElementById("rubricTime").innerText = `${r.response_time_score} / 15`;
+
+            // 3. Replace demo bars & history list with real interviews and dates from MySQL
+            if (data.history && data.history.length > 0) {
+                const chartArea = document.getElementById("progressChart");
+                const historyList = document.getElementById("historyList");
+                chartArea.innerHTML = "";
+                historyList.innerHTML = "";
+
+                let highest = 0;
+                data.history.forEach((item, index) => {
+                    if (item.overall_score > highest) highest = item.overall_score;
+                    const isLatest = index === data.history.length - 1;
+                    const dateLabel = item.held_date || "Today";
+
+                    if (isLatest) {
+                        document.getElementById("reportDate").innerText = dateLabel;
+                    }
+
+                    // Bar showing the real interview date underneath
+                    chartArea.innerHTML += `
+                        <div class="bar-col">
+                            <span class="bar-num">${item.overall_score}</span>
+                            <div class="chart-bar ${isLatest ? 'active' : 'light'}" style="height: ${Math.max(20, item.overall_score)}px;"></div>
+                            <span class="bar-date">${dateLabel}</span>
+                        </div>
+                    `;
+
+                    // History row showing the real interview date
+                    historyList.innerHTML += `
+                        <div class="list-row">
+                            <strong>${dateLabel} · Interview #${item.interview_id}</strong>
+                            <span class="muted">${item.difficulty_level}</span>
+                            <span class="purple-score">${item.overall_score} / 100</span>
+                        </div>
+                    `;
+                });
+
+                document.getElementById("sessionCount").innerText = data.history.length;
+                document.getElementById("bestScore").innerText = highest;
+            }
+        }
+        window.onload = loadDashboard;
+    </script>
+</body>
+</html>
+
             
