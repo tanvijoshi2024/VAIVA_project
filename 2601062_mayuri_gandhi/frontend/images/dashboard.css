@@ -100,3 +100,49 @@ body {
     font-weight: bold;
 }
 
+.page-body {
+    max-width: 1020px;
+    width: 100%;
+    margin: 26px auto;
+    padding: 0 24px;
+}
+
+.title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+}
+
+h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.pdf-btn {
+    background-color: #5b46e8;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.pdf-btn:hover {
+    background-color: #4834d4;
+}
+
+/* CARDS & GRIDS */
+.card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px 22px;
+}
