@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VIVA - Admin Dashboard</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <span class="logo-box">〰</span>
+            <span class="logo-name">VIVA</span>
+        </div>
+
+        <p class="sidebar-label">ADMIN WORKSPACE</p>
+        <div class="nav-item active">
+            <img src="images/admin.jpg" alt="Admin Icon" class="nav-icon">
+            <span>Admin Overview</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='resume.html'">
+            <img src="images/resume graph.jpg" alt="Resume Icon" class="nav-icon">
+            <span>Test Student Flow</span>
+        </div>
+    </div>
+
+    <!-- MAIN RIGHT CONTENT -->
+    <div class="main-content">
+        <!-- Top Header -->
+        <div class="top-header">
+            <span>Workspace / <strong>Admin dashboard</strong></span>
+            <span class="module-badge">ADMIN ROLE</span>
+        </div>
+
+        <div class="page-body">
+            <div class="title-row">
+                <div>
+                    <h1>Admin dashboard</h1>
+                    <p class="subtitle">Monitor all registered students and AI-evaluated interview reports.</p>
+                </div>
+                <button type="button" class="logout-btn" onclick="logoutAdmin()">Log out</button>
+            </div>
+
+            <!-- TOP 2 STAT CARDS -->
+            <div class="stats-grid">
+                <div class="card">
+                    <p class="stat-title">Total Registered Users</p>
+                    <div class="stat-value" id="totalUsers">0</div>
+                </div>
+                <div class="card">
+                    <p class="stat-title">Completed Interviews</p>
+                    <div class="stat-value" id="totalReports">0</div>
+                </div>
+            </div>
+
+            <!-- TABLE 1: REGISTERED USERS -->
+            <div class="card table-card">
+                <h3>Registered users</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Full Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr><td colspan="4">Loading users...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- TABLE 2: STUDENT INTERVIEW REPORTS -->
+            <div class="card table-card">
+                <h3>All student interview reports</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Difficulty</th>
+                            <th>Overall Score</th>
+                            <th>Improvement Area</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportsTableBody">
+                        <tr><td colspan="4">Loading reports...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: FETCHES DATA FROM /admin/overview -->
+    <script>
+        const BACKEND_URL = "http://127.0.0.1:8000";
+
+        async function loadAdminDashboard() {
+            const response = await fetch(BACKEND_URL + "/admin/overview");
+            const data = await response.json();
+
+            if (!response.ok) {
+                alert("Could not load admin data: " + JSON.stringify(data));
+                return;
+            }
+
+            // 1. Update top counters
+            document.getElementById("totalUsers").innerText = data.users.length;
+            document.getElementById("totalReports").innerText = data.reports.length;
+
+            // 2. Fill Users table
+            const usersBody = document.getElementById("usersTableBody");
+            usersBody.innerHTML = "";
+            data.users.forEach(user => {
+                usersBody.innerHTML += `
+                    <tr>
+                        <td>#${user.user_id}</td>
+                        <td><strong>${user.full_name}</strong></td>
+                        <td>${user.email}</td>
+                        <td><span class="role-pill ${user.role}">${user.role}</span></td>
+                    </tr>
+                `;
+            });
+
+            // 3. Fill Interview Reports table
+            const reportsBody = document.getElementById("reportsTableBody");
+            reportsBody.innerHTML = "";
+            if (data.reports.length === 0) {
+                reportsBody.innerHTML = `<tr><td colspan="4">No completed interviews yet.</td></tr>`;
+            } else {
+                data.reports.forEach(rep => {
+                    reportsBody.innerHTML += `
+                        <tr>
+                            <td><strong>${rep.full_name}</strong></td>
+                            <td>${rep.difficulty_level}</td>
+                            <td class="score-cell">${rep.overall_score} / 100</td>
+                            <td>${rep.improvement_area}</td>
+                        </tr>
+                    `;
+                });
+            }
+        }
+
+        function logoutAdmin() {
+            localStorage.clear();
+            window.location.href = "login.html";
+        }
+
+        window.onload = loadAdminDashboard;
+    </script>
+
+</body>
+</html>

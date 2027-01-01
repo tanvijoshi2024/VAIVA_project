@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>VIVA - Dashboard and report</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+        <div class="logo-area">
+            <span class="logo-box">〰</span>
+            <span class="logo-name">VIVA</span>
+        </div>
+
+        <p class="sidebar-label">STUDENT WORKSPACE</p>
+        <div class="nav-item" onclick="window.location.href='resume.html'">
+            <img src="images/resume file.png" alt="Resume Icon" class="nav-icon">
+            <span>Resume scanner</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='interview.html'">
+            <img src="images/resume microphone.jpg" alt="Voice Icon" class="nav-icon">
+            <span>Voice interview</span>
+        </div>
+        <div class="nav-item" onclick="window.location.href='evaluation.html'">
+            <img src="images/resume check.png" alt="Evaluation Icon" class="nav-icon">
+            <span>AI evaluation</span>
+        </div>
+        <div class="nav-item active">
+            <img src="images/resume graph.jpg" alt="Dashboard Icon" class="nav-icon">
+            <span>Dashboard</span>
+        </div>
+    </div>
+
+    <!-- RIGHT MAIN AREA -->
+    <div class="main-content">
+        <!-- Top Header -->
+        <div class="top-header">
+            <span>Workspace / <strong>Dashboard and report</strong></span>
+            <span class="module-badge">MODULE 05 / 05</span>
+        </div>
+
+        <div class="page-body">
+            <!-- Page Title + Download PDF Button -->
+            <div class="title-row">
+                <div>
+                    <h1>Dashboard and report</h1>
+                    <p class="subtitle">Track AI scores, revisit past interviews, and download your report.</p>
+                </div>
+                <button type="button" class="pdf-btn" onclick="window.print()">↓ Download PDF</button>
+            </div>
+
+            <!-- ROW 1: THREE STAT CARDS -->
+            <div class="stats-grid">
+                <div class="card">
+                    <p class="stat-title">Latest AI score</p>
+                    <div class="stat-value"><span id="latestScore">78</span> / 100</div>
+                    <p class="stat-note positive" id="scoreDelta">Latest completed session</p>
+                </div>
+
+                <div class="card">
+                    <p class="stat-title">Practice sessions</p>
+                    <div class="stat-value" id="sessionCount">1</div>
+                    <p class="stat-note">All sessions completed</p>
+                </div>
+
+                <div class="card">
+                    <p class="stat-title">Best score</p>
+                    <div class="stat-value"><span id="bestScore">78</span> / 100</div>
+                    <p class="stat-note">Personal highest score</p>
+                </div>
+            </div>
+
+            <!-- ROW 2: SCORE PROGRESS + AI-GENERATED FEEDBACK -->
+            <div class="two-col-grid">
+                <!-- Left Card: Score Progress Chart -->
+                <div class="card">
+                    <h3>Score progress</h3>
+                    <p class="card-sub">Overall AI score out of 100 by interview date</p>
+
+                    <div class="chart-area" id="progressChart">
+                        <div class="bar-col">
+                            <span class="bar-num">62</span>
+                            <div class="chart-bar light" style="height: 62px;"></div>
+                            <span class="bar-date">Demo 1</span>
+                        </div>
+                        <div class="bar-col">
+                            <span class="bar-num">66</span>
+                            <div class="chart-bar light" style="height: 66px;"></div>
+                            <span class="bar-date">Demo 2</span>
+                        </div>
+                        <div class="bar-col">
+                            <span class="bar-num">70</span>
+                            <div class="chart-bar light" style="height: 70px;"></div>
+                            <span class="bar-date">Demo 3</span>
+                        </div>
+                        <div class="bar-col">
+                            <span class="bar-num" id="latestChartNum">78</span>
+                            <div class="chart-bar active" id="latestChartBar" style="height: 78px;"></div>
+                            <span class="bar-date">Latest</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Card: AI-Generated Feedback -->
+                <div class="card">
+                    <div class="card-top">
+                        <h3>AI-generated feedback</h3>
+                        <span class="green-badge">AI review</span>
+                    </div>
+
+                    <p class="quote-text" id="overallFeedback">
+                        "You explained your project decisions clearly. Structure each example so the result is easy to follow."
+                    </p>
+
+                    <p class="improve-heading">IMPROVEMENT AREA</p>
+                    <p class="improve-text" id="improvementArea">
+                        Close each answer with a concrete outcome.
+                    </p>
+                </div>
+            </div>
+
+            <!-- ROW 3: INTERVIEW HISTORY + AI SCORING BREAKDOWN -->
+            <div class="two-col-grid">
+                <!-- Left Card: Interview History -->
+                <div class="card">
+                    <h3>Interview history</h3>
+                    <div class="list-box" id="historyList">
+                        <div class="list-row">
+                            <strong id="latestSessionLabel">Latest Session</strong>
+                            <span class="muted">Moderate</span>
+                            <span class="purple-score" id="historyLatestScore">78 / 100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Card: AI Scoring Breakdown -->
+                <div class="card">
+                    <div class="card-top">
+                        <h3>AI scoring breakdown</h3>
+                        <span class="muted" id="reportDate">Latest Report</span>
+                    </div>
+
+                    <div class="list-box">
+                        <div class="list-row">
+                            <span>Correctness</span>
+                            <span class="purple-score" id="rubricCorrect">16 / 20</span>
+                        </div>
+                        <div class="list-row">
+                            <span>Technical Knowledge</span>
+                            <span class="purple-score" id="rubricTech">17 / 20</span>
+                        </div>
+                        <div class="list-row">
+                            <span>Communication</span>
+                            <span class="purple-score" id="rubricComm">12 / 15</span>
+                        </div>
+                        <div class="list-row">
+                            <span>Grammar &amp; Pronunciation</span>
+                            <span class="purple-score" id="rubricGram">10 / 15</span>
+                        </div>
+                        <div class="list-row">
+                            <span>Clarity</span>
+                            <span class="purple-score" id="rubricClar">12 / 15</span>
+                        </div>
+                        <div class="list-row no-border">
+                            <span>Response Time</span>
+                            <span class="purple-score" id="rubricTime">11 / 15</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: LOADS REAL DATES & SCORES FROM FASTAPI (/dashboard/{interview_id}) -->
+    <script>
+        const BACKEND_URL = "http://127.0.0.1:8000";
+        const interviewId = localStorage.getItem("interview_id") || 1;
+
+        async function loadDashboard() {
+            const response = await fetch(`${BACKEND_URL}/dashboard/${interviewId}`);
+            const data = await response.json();
+
+            if (!response.ok) {
+                console.log("Showing sample dashboard layout until an interview is completed.");
+                return;
+            }
+
+            const score = data.overall_score;
+            const r = data.rubric_breakdown;
+
+            // 1. Update Latest AI score & Feedback
+            document.getElementById("latestScore").innerText = score;
+            document.getElementById("overallFeedback").innerText = `"${r.ai_feedback}"`;
+            document.getElementById("improvementArea").innerText = r.improvement_area;
+
+            // 2. Update 6-parameter AI scoring breakdown
+            document.getElementById("rubricCorrect").innerText = `${r.correctness_score} / 20`;
+            document.getElementById("rubricTech").innerText = `${r.technical_score} / 20`;
+            document.getElementById("rubricComm").innerText = `${r.communication_score} / 15`;
+            document.getElementById("rubricGram").innerText = `${r.grammar_score} / 15`;
+            document.getElementById("rubricClar").innerText = `${r.clarity_score} / 15`;
+            document.getElementById("rubricTime").innerText = `${r.response_time_score} / 15`;
+
+            // 3. Replace demo bars & history list with real interviews and dates from MySQL
+            if (data.history && data.history.length > 0) {
+                const chartArea = document.getElementById("progressChart");
+                const historyList = document.getElementById("historyList");
+                chartArea.innerHTML = "";
+                historyList.innerHTML = "";
+
+                let highest = 0;
+                data.history.forEach((item, index) => {
+                    if (item.overall_score > highest) highest = item.overall_score;
+                    const isLatest = index === data.history.length - 1;
+                    const dateLabel = item.held_date || "Today";
+
+                    if (isLatest) {
+                        document.getElementById("reportDate").innerText = dateLabel;
+                    }
+
+                    // Bar showing the real interview date underneath
+                    chartArea.innerHTML += `
+                        <div class="bar-col">
+                            <span class="bar-num">${item.overall_score}</span>
+                            <div class="chart-bar ${isLatest ? 'active' : 'light'}" style="height: ${Math.max(20, item.overall_score)}px;"></div>
+                            <span class="bar-date">${dateLabel}</span>
+                        </div>
+                    `;
+
+                    // History row showing the real interview date
+                    historyList.innerHTML += `
+                        <div class="list-row">
+                            <strong>${dateLabel} · Interview #${item.interview_id}</strong>
+                            <span class="muted">${item.difficulty_level}</span>
+                            <span class="purple-score">${item.overall_score} / 100</span>
+                        </div>
+                    `;
+                });
+
+                document.getElementById("sessionCount").innerText = data.history.length;
+                document.getElementById("bestScore").innerText = highest;
+            }
+        }
+        window.onload = loadDashboard;
+    </script>
+</body>
+</html>
+
+            
