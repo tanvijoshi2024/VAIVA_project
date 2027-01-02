@@ -60,9 +60,9 @@ class AnswerInput(BaseModel):
     question_text: str
     student_answer: str
 
-# ==========================================
+
 # MODULE 1: SIGNUP & LOGIN (ONLY 2 ADMINS ALLOWED)
-# ==========================================
+
 ALLOWED_ADMINS = ["tanvi@gmail.com", "mayuri@gmail.com"]  # <-- Put your 2 exact emails here
 
 @app.post("/register")
@@ -104,9 +104,9 @@ def login(data: LoginInput):
         "role": user["role"]
     }
 
-# ==========================================
+
 # MODULE 2: UPLOAD RESUME & FILL 5 PROFILE ROWS
-# ==========================================
+
 os.makedirs("uploaded_resumes", exist_ok=True)
 
 @app.post("/upload-resume")
@@ -163,9 +163,9 @@ async def upload_resume(student_id: int = Form(...), file: UploadFile = File(...
         "profile": profile
     }
 
-# ==========================================
+
 # MODULE 3: START INTERVIEW & SET DIFFICULTY
-# ==========================================
+
 @app.post("/start-interview")
 def start_interview(data: StartInput):
     db = connect_db()
@@ -206,9 +206,9 @@ def set_difficulty(interview_id: int, difficulty_level: str):
     db.close()
     return {"message": f"Difficulty updated to {difficulty_level}"}
 
-# ==========================================
+
 # MODULE 3 & 4: CHECK ANSWER + NEXT RESUME QUESTION
-# ==========================================
+
 @app.post("/submit-answer")
 def submit_answer(data: AnswerInput):
     db = connect_db()
@@ -262,9 +262,9 @@ def submit_answer(data: AnswerInput):
         "next_question_text": result["next_question"]
     }
 
-# ==========================================
+
 # MODULE 5: FINAL DASHBOARD & REPORT (WITH REAL DATES)
-# ==========================================
+
 @app.get("/dashboard/{interview_id}")
 def get_dashboard(interview_id: int):
     db = connect_db()
@@ -332,9 +332,9 @@ def get_dashboard(interview_id: int):
         "history": history_list
     }
 
-# ==========================================
+
 # ADMIN: VIEW ALL USERS & SCORES
-# ==========================================
+
 @app.get("/admin/overview")
 def admin_overview():
     delete_old_data()
